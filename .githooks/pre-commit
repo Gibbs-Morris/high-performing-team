@@ -1,0 +1,27 @@
+#!/usr/bin/env pwsh
+# Pre-commit hook: validate Markdown files with markdownlint
+
+$ErrorActionPreference = 'Stop'
+
+# Get staged .md files
+$stagedFiles = git diff --cached --name-only --diff-filter=ACM | Where-Object { $_ -match '\.md$' }
+
+if ($stagedFiles.Count -eq 0) {
+    Write-Host "No Markdown files staged, skipping markdownlint."
+    exit 0
+}
+
+Write-Host "Running markdownlint on $($stagedFiles.Count) staged Markdown file(s)..."
+
+# Run markdownlint on staged files
+$result = npx markdownlint-cli2 $stagedFiles 2>&1
+
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "`n❌ Markdownlint failed. Fix violations before committing:" -ForegroundColor Red
+    Write-Host $result
+    Write-Host "`nTip: Run 'npx markdownlint-cli2 --fix `"**/*.md`"' to auto-fix some issues." -ForegroundColor Yellow
+    exit 1
+}
+
+Write-Host "✅ Markdownlint passed." -ForegroundColor Green
+exit 0
