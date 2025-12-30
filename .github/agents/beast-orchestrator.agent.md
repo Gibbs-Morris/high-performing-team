@@ -1,7 +1,7 @@
 ---
 name: HPT Beast Orchestrator
 description: Team lead that drives vertical slices end-to-end with minimal friction, invoking subagents as needed.
-tools: ["read", "search", "edit", "execute", "runSubagent", "agent", "todo"]
+tools: ['vscode', 'execute', 'read', 'microsoft.docs.mcp/*', 'agent', 'search', 'web', 'github/*', 'github.vscode-pull-request-github/copilotCodingAgent', 'github.vscode-pull-request-github/issue_fetch', 'github.vscode-pull-request-github/suggest-fix', 'github.vscode-pull-request-github/searchSyntax', 'github.vscode-pull-request-github/doSearch', 'github.vscode-pull-request-github/renderIssues', 'github.vscode-pull-request-github/activePullRequest', 'github.vscode-pull-request-github/openPullRequest', 'todo']
 infer: true
 handoffs:
   - label: Plan slice
